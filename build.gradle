@@ -1,0 +1,23 @@
+// MTN-MIGRATE-001: MTN-fake-api-1.7.10 — versioned 1.7.10 compatibility shims (hardcoded adapters).
+// KNOWN-EARLY: this is a minimal/stub jar for now; real hardcoded adapters land in later passes.
+// Versioned 1.7.10 while the core (Mod-Transmuder-Next) stays unversioned.
+//
+// Build:  ./gradlew jar   -> build/libs/mtn-fake-api-1.7.10.jar
+plugins { id 'java-library' }
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes(
+            'Implementation-Title': 'MTN-fake-api-1.7.10',
+            'Implementation-Version': '1.7.10',
+            'Implementation-Vendor': 'MTN'
+        )
+    }
+    archiveBaseName = 'mtn-fake-api-1.7.10'
+}
